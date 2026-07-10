@@ -66,7 +66,7 @@
         function sendMessage() {
             var newmessage = document.getElementById("message");
             if (newmessage != null) {
-                console.log(newmessage);
+                conn.send(newmessage.value)
             }
             return false;
         }
@@ -83,6 +83,10 @@
             if (window["WebSocket"]) {
                 console.log("supports websockets");
                 conn = new WebSocket("ws://" + document.location.host + "/ws")
+
+                conn.onmessage = function(evt) {
+                    console.log("message from the server: ", evt.data)
+                }
             } else {
                 alert("Not supporting websockets");
             }
