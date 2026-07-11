@@ -41,6 +41,8 @@ func (c *Client) readMessages() {
 		log.Println(err)
 	}
 
+	c.connection.SetReadLimit(512)
+
 	c.connection.SetPongHandler(c.pongHandler)
 
 	for {
